@@ -1,13 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>子弹时间：肉鸽弹巢</title>
-    <script defer src="./assets/index-t8U8KhHp.js"></script>
+    <style>
+      #loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at center, #21192c, #111014 65%);
+        color: #f5f3ff;
+        font: 14px system-ui, sans-serif;
+      }
+      #loading section { width: min(400px, 80vw); }
+      #loading h1 { margin: 0 0 28px; font: italic 900 36px/1 system-ui, sans-serif; }
+      #loading span { color: #c084fc; }
+      #loading label { display: flex; justify-content: space-between; }
+      #loading output { font: bold 16px monospace; }
+      #loading progress {
+        display: block;
+        width: 100%;
+        height: 8px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #ffffff1a;
+        accent-color: #c084fc;
+        appearance: none;
+      }
+      #loading progress::-webkit-progress-bar { background: transparent; }
+      #loading progress::-webkit-progress-value { background: linear-gradient(90deg, #9333ea, #e9d5ff); }
+      #loading progress::-moz-progress-bar { background: linear-gradient(90deg, #9333ea, #e9d5ff); }
+      #loading button {
+        margin-top: 20px;
+        padding: 8px 20px;
+        border: 1px solid #c084fc;
+        border-radius: 6px;
+        color: inherit;
+        background: #9333ea40;
+        cursor: pointer;
+      }
+      #load-drum { position:relative; margin:0 auto 32px; width:88px; height:88px; border:3px double #a6e7ff; border-radius:50%; background:radial-gradient(circle,#f84991 9%,#0d2439 11%,#141527 64%,#519abd); }
+      #load-drum i {position:absolute; left:31px; top:3px; width:18px; height:18px; transform-origin:10px 38px; border-radius:50%; border:1px solid #80b5e0; background:#080f1e}
+      #load-drum i.loaded {background:#72f6ff;box-shadow:0 0 12px #49d4ff}
+      #loading h1 {text-align:center;font-size:min(7.4vw,36px);color:#dbf6ff}
+      #loading span {color:#71e6ff}
+      #loading h1 span {color:#ff4a90}
+      #loading progress::-webkit-progress-value {background:linear-gradient(90deg,#fd3382,#76eeff)}
+    </style>
+    <script defer src="./assets/index-D94fhYqr.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="loading">
+        <section>
+          <div id="load-drum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h1>子弹时间<span>：肉鸽弹巢</span></h1>
+          <label for="load-progress">
+            <span id="load-status" role="status">正在加载资源</span>
+            <output id="load-percent">0%</output>
+          </label>
+          <progress id="load-progress" value="0" max="100"></progress>
+          <button id="load-retry" type="button" hidden>重新加载</button>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
 
